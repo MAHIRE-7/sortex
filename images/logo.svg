@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200px" height="60px" viewBox="0 0 200 60" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" fill-rule="evenodd">
+        <rect fill="#4D8C40" x="0" y="0" width="200" height="60" rx="4"></rect>
+        <text font-family="Arial-BoldMT, Arial" font-size="24" font-weight="bold" fill="#FFFFFF">
+            <tspan x="20" y="38">NZ GROWERS</tspan>
+        </text>
+        <path d="M180,15 C183.866,15 187,18.134 187,22 C187,25.866 183.866,29 180,29 C176.134,29 173,25.866 173,22 C173,18.134 176.134,15 180,15 Z" fill="#FFFFFF"></path>
+        <path d="M180,31 C183.866,31 187,34.134 187,38 C187,41.866 183.866,45 180,45 C176.134,45 173,41.866 173,38 C173,34.134 176.134,31 180,31 Z" fill="#FFFFFF"></path>
+    </g>
+</svg>
