@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sortex India</title>
+    <link rel="icon" type="image/png" href="images/icon.png">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Page Header */
+        .page-header {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/onbg.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .category-tabs button {
+            padding: 10px 20px;
+            background-color: #f1f1f1;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category-tabs button:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .category-tabs button.active {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+        
+        /* Product Card */
+        .product-card .seasonal-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .product-category {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .product-details {
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+        
+        .product-details p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        /* Seasonal Calendar */
+        .seasonal-section {
+            background-color: #f9f9f9;
+        }
+        
+        .section-description {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        .seasonal-calendar {
+            overflow-x: auto;
+        }
+        
+        .seasonal-calendar table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+        
+        .seasonal-calendar th,
+        .seasonal-calendar td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        
+        .seasonal-calendar th {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+        
+        .seasonal-calendar td {
+            background-color: #fff;
+        }
+        
+        .seasonal-calendar td:first-child {
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .seasonal-calendar td.in-season {
+            background-color: rgba(77, 140, 64, 0.2);
+            position: relative;
+        }
+        
+        .seasonal-calendar td.in-season:after {
+            content: '✓';
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        /* Hide products based on category */
+        .product-card {
+            display: none;
+        }
+        
+        .product-card.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="images/sortex_logo.png" alt="Sortex Logo">
+                    </a>
+                </div>
+                <nav class="main-nav" id="main-nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="active">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="articles.html">Articles</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <div class="mobile-menu-toggle" id="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Export Product Portfolio</h1>
+                <p>Premium Indian agricultural products with international certifications and competitive pricing</p>
+            </div>
+        </section>
+
+        <!-- Product Categories -->
+        <section class="section">
+            <div class="container">
+                <div class="category-tabs">
+                    <button class="category-btn active" data-category="all">All</button>
+                    <button class="category-btn" data-category="fruits">Fruits</button>
+                    <button class="category-btn" data-category="vegetables">Vegetables</button>
+                    <button class="category-btn" data-category="specialty">Specialty</button>
+                </div>
+
+                <div class="products-grid" id="products-grid">
+                    <!-- Products will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Seasonal Calendar -->
+        <section class="section seasonal-section">
+            <div class="container">
+                <h2 class="section-title">Seasonal Availability</h2>
+                <p class="section-description">Our export calendar aligns with harvest seasons across different Indian states. Plan your procurement with our seasonal availability guide for optimal pricing and quality.</p>
+                
+                <div class="seasonal-calendar">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Jan</th>
+                                <th>Feb</th>
+                                <th>Mar</th>
+                                <th>Apr</th>
+                                <th>May</th>
+                                <th>Jun</th>
+                                <th>Jul</th>
+                                <th>Aug</th>
+                                <th>Sep</th>
+                                <th>Oct</th>
+                                <th>Nov</th>
+                                <th>Dec</th>
+                            </tr>
+                        </thead>
+                        <tbody id="seasonal-tbody">
+                            <!-- Seasonal data will be loaded dynamically -->
+                            </tr>
+                            <tr>
+                                <td>Asparagus</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="in-season"></td>
+                                <td class="in-season"></td>
+                                <td class="in-season"></td>
+                                <td class="in-season"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="section cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Interested in our products?</h2>
+                    <p>Contact us for pricing, availability, and delivery options.</p>
+                    <a href="contact.html" class="btn btn-large">Contact Us</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/sortex_logo_white.png" alt="Sortex Logo">
+                    <p>Exporting India's finest produce since 2010</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra, India</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> info&#64;sortex.in</p>
+                </div>
+                
+                <div class="footer-social">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year"></span> Sortex. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let allProducts = [];
+        
+        // Load products from database
+        function loadProducts() {
+            fetch('products-api.php')
+                .then(response => response.json())
+                .then(products => {
+                    allProducts = products;
+                    displayProducts(products);
+                    setupFiltering();
+                })
+                .catch(error => console.error('Error loading products:', error));
+        }
+        
+        // Display products
+        function displayProducts(products) {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card show" data-category="${product.category}">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                        ${product.is_seasonal ? '<div class="seasonal-badge">Seasonal</div>' : ''}
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p class="product-category">${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</p>
+                        <p>${product.description}</p>
+                        <div class="product-details">
+                            <p><strong>Growing Region:</strong> ${product.growing_region}</p>
+                            <p><strong>Available:</strong> ${product.availability}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Setup filtering
+        function setupFiltering() {
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    const filteredProducts = category === 'all' ? allProducts : allProducts.filter(p => p.category === category);
+                    displayProducts(filteredProducts);
+                });
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', loadProducts);
+    </script>
+    <!-- Chatbot Icon -->
+    <div class="chatbot-icon" onclick="toggleDrawer()">
+        <i class="fas fa-comments"></i>
+    </div>
+    
+    <!-- Chatbot Drawer -->
+    <div class="chatbot-drawer" id="chatbotDrawer">
+        <a href="tel:+919876543210" class="drawer-item">
+            <i class="fas fa-phone"></i>
+            Call Us
+        </a>
+        <a href="mailto:info@sortex.in" class="drawer-item">
+            <i class="fas fa-envelope"></i>
+            Email Us
+        </a>
+        <a href="#" class="drawer-item">
+            <i class="fab fa-facebook-f"></i>
+            Facebook
+        </a>
+        <a href="#" class="drawer-item">
+            <i class="fab fa-instagram"></i>
+            Instagram
+        </a>
+        <a href="#" class="drawer-item">
+            <i class="fab fa-linkedin-in"></i>
+            LinkedIn
+        </a>
+    </div>
+    
+    <script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('chatbotDrawer');
+            drawer.classList.toggle('active');
+        }
+        
+        document.addEventListener('click', function(e) {
+            const drawer = document.getElementById('chatbotDrawer');
+            const icon = document.querySelector('.chatbot-icon');
+            if (!drawer.contains(e.target) && !icon.contains(e.target)) {
+                drawer.classList.remove('active');
+            }
+        });
+    </script>
+    <script>
+        // Load seasonal calendar
+        fetch('seasonal-api.php')
+            .then(response => response.json())
+            .then(data => {
+                const tbody = document.getElementById('seasonal-tbody');
+                tbody.innerHTML = data.map(item => {
+                    const months = item.months ? item.months.split(',') : [];
+                    let row = `<tr><td>${item.product_name}</td>`;
+                    for (let i = 1; i <= 12; i++) {
+                        row += `<td${months.includes(i.toString()) ? ' class="in-season"' : ''}></td>`;
+                    }
+                    row += '</tr>';
+                    return row;
+                }).join('');
+            })
+            .catch(error => console.error('Error loading seasonal data:', error));
+    </script>
+</body>
+</html>

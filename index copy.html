@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sortex India</title>
+    <link rel="icon" type="image/png" href="images/icon.png">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="images/sortex_logo.png" alt="Sortex Logo">
+                    </a>
+                </div>
+                <nav class="main-nav" id="main-nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="active">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="articles.html">Articles</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="header-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                <div class="mobile-menu-toggle" id="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>            Premium Indian Produce for Global Markets</h1>
+                <p>Exporting India's finest fruits and vegetables worldwide</p>
+                <div class="hero-buttons">
+                    <a href="products.html" class="btn">Our Products</a>
+                    <a href="contact.html" class="btn btn-outline">Contact Us</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>About Sortex</h2>
+                        <p>Sortex is India's leading export company specializing in premium fruits and vegetables. We connect Indian farmers with global markets, ensuring the finest quality produce reaches customers worldwide.</p>
+                        <p>Our expertise in export logistics and quality control ensures that India's agricultural excellence is delivered fresh to international markets.</p>
+                        <a href="about.html" class="btn">Learn More</a>
+                    </div>
+                    <div class="about-image">
+                        <img src="images/about.jpg" alt="Sortex India">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="section products-section">
+            <div class="container">
+                <h2 class="section-title">Our Featured Products</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="images/kiwi.jpg" alt="Fresh Kiwifruit">
+                        </div>
+                        <div class="product-info">
+                            <h3>Fresh Kiwifruit</h3>
+                            <p>Premium mangoes from India's finest orchards, exported worldwide.</p>
+                            <a href="products.html" class="btn">View Details</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="images/onion.jpg" alt="Premium Apples">
+                        </div>
+                        <div class="product-info">
+                            <h3>Fresh Onions</h3>
+                            <p>High-quality onions from Maharashtra, exported globally.</p>
+                            <a href="products.html" class="btn">View Details</a>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="images/rice.jpg" alt="Organic Vegetables">
+                        </div>
+                        <div class="product-info">
+                            <h3>Basmati Rice</h3>
+                            <p>Premium Basmati rice from Punjab, meeting international standards.</p>
+                            <a href="products.html" class="btn">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center" style="margin-top: 40px;">
+                    <a href="products.html" class="btn btn-large">Show More Products</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section testimonials-section">
+            <div class="container">
+                <h2 class="section-title">What Our Customers Say</h2>
+                <div class="testimonials-slider" id="testimonials-container">
+                    <!-- Testimonials will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="section" style="background-color: #f9f9f9;">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-title">Stay Updated</h2>
+                    <p style="max-width: 600px; margin: 0 auto 30px; color: #666;">Subscribe to our newsletter for the latest updates on our products, export opportunities, and industry insights.</p>
+                    <form id="newsletter-form" style="max-width: 500px; margin: 0 auto; display: flex; gap: 15px;">
+                        <input type="email" id="newsletter-email" placeholder="Enter your email address" required style="flex: 1; padding: 15px; border: 1px solid #ddd; border-radius: 4px; font-size: 16px;">
+                        <button type="submit" class="btn" style="padding: 15px 30px;">Subscribe</button>
+                    </form>
+                    <div id="newsletter-message" style="margin-top: 15px; display: none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="section cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Ready to export India's finest produce?</h2>
+                    <p>Contact us today to learn more about our export services.</p>
+                    <a href="contact.html" class="btn btn-large">Get in Touch</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/sortex_logo_white.png" alt="Sortex Logo">
+                    <p>Exporting India's finest produce since 2010</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra, India</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> info&#64;sortex.in</p>
+                </div>
+                
+                <div class="footer-social">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year"></span> Sortex. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Load testimonials with animation
+        let currentTestimonial = 0;
+        let testimonials = [];
+        
+        fetch('testimonials-api.php')
+            .then(response => response.json())
+            .then(data => {
+                testimonials = data;
+                const container = document.getElementById('testimonials-container');
+                container.innerHTML = testimonials.map((testimonial, index) => `
+                    <div class="testimonial ${index === 0 ? 'active' : ''}" data-index="${index}">
+                        <div class="testimonial-content">
+                            <p class="testimonial-text">"${testimonial.testimonial}"</p>
+                            <div class="testimonial-author">
+                                <p class="author-name">${testimonial.name}</p>
+                                <p class="author-title">${testimonial.title}</p>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                if (testimonials.length > 1) {
+                    startTestimonialRotation();
+                }
+            });
+        
+        function startTestimonialRotation() {
+            setInterval(() => {
+                const testimonialElements = document.querySelectorAll('.testimonial');
+                if (testimonialElements.length === 0) return;
+                
+                // Remove all classes
+                testimonialElements.forEach(el => {
+                    el.classList.remove('active', 'prev', 'next');
+                });
+                
+                // Set current as active
+                testimonialElements[currentTestimonial].classList.add('active');
+                
+                // Set previous
+                const prevIndex = currentTestimonial === 0 ? testimonials.length - 1 : currentTestimonial - 1;
+                testimonialElements[prevIndex].classList.add('prev');
+                
+                // Set next
+                const nextIndex = currentTestimonial === testimonials.length - 1 ? 0 : currentTestimonial + 1;
+                testimonialElements[nextIndex].classList.add('next');
+                
+                // Move to next testimonial
+                currentTestimonial = nextIndex;
+            }, 3000);
+        }
+        
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('newsletter-email').value;
+            const message = document.getElementById('newsletter-message');
+            
+            fetch('newsletter-subscribe.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                body: 'email=' + encodeURIComponent(email)
+            })
+            .then(response => response.json())
+            .then(data => {
+                message.style.display = 'block';
+                if (data.success) {
+                    message.innerHTML = '<span style="color: green;">✓ Thank you for subscribing!</span>';
+                    document.getElementById('newsletter-email').value = '';
+                } else {
+                    message.innerHTML = '<span style="color: red;">✗ ' + data.error + '</span>';
+                }
+            });
+        });
+    </script>
+    
+    <!-- Chatbot Icon -->
+    <div class="chatbot-icon" onclick="toggleDrawer()">
+        <i class="fas fa-comments"></i>
+    </div>
+    
+    <!-- Chatbot Drawer -->
+    <div class="chatbot-drawer" id="chatbotDrawer">
+        <a href="tel:+919876543210" class="drawer-item">
+            <i class="fas fa-phone"></i>
+            Call Us
+        </a>
+        <a href="mailto:info@sortex.in" class="drawer-item">
+            <i class="fas fa-envelope"></i>
+            Email Us
+        </a>
+        <a href="#" class="drawer-item">
+            <i class="fab fa-facebook-f"></i>
+            Facebook
+        </a>
+        <a href="#" class="drawer-item">
+            <i class="fab fa-instagram"></i>
+            Instagram
+        </a>
+        <a href="#" class="drawer-item">
+            <i class="fab fa-linkedin-in"></i>
+            LinkedIn
+        </a>
+    </div>
+    
+    <script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('chatbotDrawer');
+            drawer.classList.toggle('active');
+        }
+        
+        // Close drawer when clicking outside
+        document.addEventListener('click', function(e) {
+            const drawer = document.getElementById('chatbotDrawer');
+            const icon = document.querySelector('.chatbot-icon');
+            if (!drawer.contains(e.target) && !icon.contains(e.target)) {
+                drawer.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

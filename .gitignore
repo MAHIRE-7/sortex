@@ -1,0 +1,23 @@
+# Configuration files
+config.php
+email-config.php
+
+# Upload directories
+uploads/*
+!uploads/.gitkeep
+
+# Backup files
+backups/*
+!backups/.gitkeep
+
+# Temporary files
+*.tmp
+*.log
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

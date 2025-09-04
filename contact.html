@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us - NZ Growers</title>
+    <title>Contact Us - Sortex</title>
+    <link rel="icon" type="image/png" href="images/icon.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         /* Page Header */
         .page-header {
-            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/contact-header.jpg');
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/orangebg.jpg');
             background-size: cover;
             background-position: center;
             color: #fff;
@@ -155,7 +156,7 @@
 </head>
 <body>
     <!-- Header -->
-    <header class="header">
+     <header class="header">
         <div class="container">
             <div class="header-content">
                 <div class="logo">
@@ -165,12 +166,20 @@
                 </div>
                 <nav class="main-nav" id="main-nav">
                     <ul class="nav-list">
-                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html" class="active">Home</a></li>
                         <li><a href="about.html">About Us</a></li>
                         <li><a href="products.html">Products</a></li>
-                        <li><a href="contact.html" class="active">Contact</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="articles.html">Articles</a></li>
+                        <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </nav>
+                <div class="header-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
                 <div class="mobile-menu-toggle" id="menu-toggle">
                     <span></span>
                     <span></span>
@@ -196,7 +205,7 @@
                 <div class="contact-content">
                     <div class="contact-info">
                         <h2>Get In Touch</h2>
-                        <p>We'd love to hear from you. Whether you have a question about our products, pricing, or anything else, our team is ready to answer all your questions.</p>
+                        <p>Connect with our export team for product inquiries, bulk orders, quality certificates, or shipping arrangements. We provide comprehensive support for international buyers and distributors.</p>
                         
                         <div class="info-item">
                             <div class="icon">
@@ -204,7 +213,7 @@
                             </div>
                             <div class="details">
                                 <h3>Address</h3>
-                                <p>123 Orchard Road, Auckland 1010, New Zealand</p>
+                                <p>Mumbai, Maharashtra, India</p>
                             </div>
                         </div>
                         
@@ -214,7 +223,7 @@
                             </div>
                             <div class="details">
                                 <h3>Phone</h3>
-                                <p>+64 9 123 4567</p>
+                                <p>+91 98765 43210</p>
                             </div>
                         </div>
                         
@@ -224,7 +233,7 @@
                             </div>
                             <div class="details">
                                 <h3>Email</h3>
-                                <p>info&#64;nzgrowers.co.nz</p>
+                                <p>info&#64;sortex.in</p>
                             </div>
                         </div>
                         
@@ -234,16 +243,16 @@
                             </div>
                             <div class="details">
                                 <h3>Business Hours</h3>
-                                <p>Monday - Friday: 8:00 AM - 5:00 PM</p>
-                                <p>Saturday: 9:00 AM - 2:00 PM</p>
-                                <p>Sunday: Closed</p>
+                                <p>Monday - Friday: 9:00 AM - 6:00 PM IST</p>
+                                <p>Saturday: 10:00 AM - 4:00 PM IST</p>
+                                <p>24/7 Support for International Clients</p>
                             </div>
                         </div>
                     </div>
                     
                     <div class="contact-form">
                         <h2>Send Us a Message</h2>
-                        <form id="contactForm">
+                        <form id="contactForm" method="POST" action="contact-handler.php">
                             <div class="form-group">
                                 <label for="name">Full Name</label>
                                 <input type="text" id="name" name="name" placeholder="Your Name" required>
@@ -281,16 +290,7 @@
         </section>
 
         <!-- Map Section -->
-        <section class="map-section">
-            <div class="map-container">
-                <!-- Replace with actual Google Maps embed code -->
-                <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d102888.37618651428!2d174.6863354!3d-36.8523378!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d0d47fb5a9ce6fb%3A0x500ef6143a29917!2sAuckland%2C%20New%20Zealand!5e0!3m2!1sen!2sus!4v1624932752896!5m2!1sen!2sus" 
-                    allowfullscreen="" 
-                    loading="lazy">
-                </iframe>
-            </div>
-        </section>
+        
     </main>
 
     <!-- Footer -->
@@ -298,8 +298,8 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-logo">
-                    <img src="images/sortex_logo.png" alt="Sortex Logo">
-                    <p>Growing New Zealand's finest produce since 1985</p>
+                    <img src="images/sortex_logo_white.png" alt="Sortex Logo">
+                    <p>Exporting India's finest produce since 2010</p>
                 </div>
                 
                 <div class="footer-links">
@@ -314,9 +314,9 @@
                 
                 <div class="footer-contact">
                     <h3>Contact Us</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> 123 Orchard Road, Auckland, NZ</p>
-                    <p><i class="fas fa-phone"></i> +64 9 123 4567</p>
-                    <p><i class="fas fa-envelope"></i> info&#64;nzgrowers.co.nz</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Mumbai, Maharashtra, India</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> info&#64;sortex.in</p>
                 </div>
                 
                 <div class="footer-social">
@@ -331,7 +331,7 @@
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; <span id="current-year"></span> NZ Growers. All Rights Reserved.</p>
+                <p>&copy; <span id="current-year"></span> Sortex. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
@@ -375,6 +375,49 @@
                         contactForm.reset();
                     }
                 });
+            }
+        });
+    </script>
+    <!-- Chatbot Icon -->
+    <div class="chatbot-icon" onclick="toggleDrawer()">
+        <i class="fas fa-comments"></i>
+    </div>
+    
+    <!-- Chatbot Drawer -->
+    <div class="chatbot-drawer" id="chatbotDrawer">
+        <a href="tel:+919876543210" class="drawer-item">
+            <i class="fas fa-phone"></i>
+            Call Us
+        </a>
+        <a href="mailto:info@sortex.in" class="drawer-item">
+            <i class="fas fa-envelope"></i>
+            Email Us
+        </a>
+        <a href="#" class="drawer-item">
+            <i class="fab fa-facebook-f"></i>
+            Facebook
+        </a>
+        <a href="#" class="drawer-item">
+            <i class="fab fa-instagram"></i>
+            Instagram
+        </a>
+        <a href="#" class="drawer-item">
+            <i class="fab fa-linkedin-in"></i>
+            LinkedIn
+        </a>
+    </div>
+    
+    <script>
+        function toggleDrawer() {
+            const drawer = document.getElementById('chatbotDrawer');
+            drawer.classList.toggle('active');
+        }
+        
+        document.addEventListener('click', function(e) {
+            const drawer = document.getElementById('chatbotDrawer');
+            const icon = document.querySelector('.chatbot-icon');
+            if (!drawer.contains(e.target) && !icon.contains(e.target)) {
+                drawer.classList.remove('active');
             }
         });
     </script>
