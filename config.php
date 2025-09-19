@@ -1,8 +1,8 @@
 <?php
-$host = 'localhost';
-$dbname = 'sortex_db';
-$username = 'root';
-$password = '';
+$host = 'sortexdb.cv2sg6wwejv9.us-east-2.rds.amazonaws.com';
+$dbname = 'sortexdb';
+$username = 'sortex_user';
+$password = 'sortex_pass';
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);
